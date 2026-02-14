@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package ledger;
+
+import "ledger/ledger.proto";
+
+option go_package = "my-wallet/pkg/pb/ledger;ledgerpb";
+
+service LedgerService {
+  rpc GetLedger(GetLedgerRequest) returns (GetLedgerResponse);
+}

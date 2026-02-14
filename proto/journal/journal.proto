@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package journal;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "my-wallet/pkg/pb/journal;journalpb";
+
+enum JournalVoucherStatus {
+  JOURNAL_VOUCHER_STATUS_UNSPECIFIED = 0;
+  DRAFT = 1;
+  POSTED = 2;
+  REVERSED = 3;
+}
+
+message JournalEntry {
+  uint64 id = 1;
+  uint64 voucher_id = 2;
+  uint64 account_id = 3;
+  int64 debit = 4;
+  int64 credit = 5;
+}
+
+message JournalVoucher {
+  uint64 id = 1;
+  string reference = 2;
+  string description = 3;
+  JournalVoucherStatus status = 4;
+  google.protobuf.Timestamp posted_at = 5;
+  uint64 transaction_id = 6;
+  repeated JournalEntry entries = 7;
+}
+
+message CreateJournalEntry {
+  uint64 account_id = 1;
+  int64 debit = 2;
+  int64 credit = 3;
+}
+
+message CreateAndPostJVRequest {
+  string reference = 1;
+  string description = 2;
+  repeated CreateJournalEntry entries = 3;
+}
+
+message CreateAndPostJVResponse {
+  JournalVoucher voucher = 1;
+}
+
+message GetJournalVoucherRequest {
+  oneof identifier {
+    uint64 id = 1;
+    string reference = 2;
+  }
+}
+
+message GetJournalVoucherResponse {
+  JournalVoucher voucher = 1;
+}
+
+message ListJournalVouchersRequest {
+  JournalVoucherStatus status = 1;
+  int32 page = 2;
+  int32 limit = 3;
+}
+
+message ListJournalVouchersResponse {
+  repeated JournalVoucher vouchers = 1;
+  int32 total = 2;
+}
+
+message GetJournalEntriesRequest {
+  uint64 voucher_id = 1;
+}
+
+message GetJournalEntriesResponse {
+  repeated JournalEntry entries = 1;
+}

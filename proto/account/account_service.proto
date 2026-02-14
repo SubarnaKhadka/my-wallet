@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package account;
+
+import "account/account.proto";
+
+option go_package = "my-wallet/pkg/pb/account;accountpb";
+
+service AccountService {
+  rpc CreateAccount(CreateAccountRequest) returns (AccountResponse);
+  //  Here Bulk Create Account of customer : Available Account, Hold Account, Pening Account at once.
+  rpc CreateCustomerAccount(CreateCustomerAccountRequest) returns (CreateCustomerAccountResponse);
+  rpc GetAccount(GetAccountRequest) returns (AccountResponse);
+  rpc GetByCode(GetByCodeRequest) returns (AccountResponse);
+  rpc ListAccounts(ListAccountsRequest) returns (ListAccountsResponse);
+  rpc DeleteAccount(DeleteAccountRequest) returns (DeleteAccountResponse);
+  rpc GetCOATree(GetCOATreeRequest) returns ( GetCOATreeResponse);
+}

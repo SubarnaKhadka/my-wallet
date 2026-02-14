@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package journal;
+
+import "journal/journal.proto";
+
+option go_package = "my-wallet/pkg/pb/journal;journalpb";
+
+service JournalService {
+  rpc CreateAndPostJV(CreateAndPostJVRequest) returns (CreateAndPostJVResponse);
+  rpc GetJournalVoucher(GetJournalVoucherRequest) returns (GetJournalVoucherResponse);
+  rpc ListJournalVouchers(ListJournalVouchersRequest) returns (ListJournalVouchersResponse);
+  rpc GetJournalEntries(GetJournalEntriesRequest) returns (GetJournalEntriesResponse);
+}

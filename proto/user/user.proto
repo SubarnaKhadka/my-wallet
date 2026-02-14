@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "my-wallet/pkg/pb/user;userpb";
+
+message User {
+  uint32 id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+message FindByIdRequest {
+  uint32 id = 1;
+}
+
+message FindByEmailRequest {
+  string email = 1;
+}
+
+message FindAllRequest {}
+
+message CreateUserRequest {
+  string name =1;     
+	string email = 2;    
+	string password =3;
+	string admin_key =4;
+}
+
+
+message FindByEmailResponse {
+  uint32 id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+message  FindByIdResponse {
+  uint32 id = 1;
+  string name = 2;
+  string email = 3;
+  string role = 4;
+}
+
+message FindAllResponse {
+  repeated User users = 1;
+}
+
+message CreateUserResponse {
+  uint32 id = 1;
+  string name = 2;
+  string email = 3;
+  string role = 4;
+}

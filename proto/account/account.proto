@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+package account;
+
+option go_package = "my-wallet/pkg/pb/account;accountpb";
+
+enum AccountType {
+  ACCOUNT_TYPE_UNSPECIFIED = 0;
+  ASSET = 1;
+  LIABILITY = 2;
+  EQUITY = 3;
+  INCOME = 4;
+  EXPENSE = 5;
+}
+
+message Account {
+  uint64 id = 1;
+  string name = 2;
+  string code = 3;
+  AccountType type = 4;
+  uint64 parent_id = 5;
+  bool has_parent = 6;
+  bool is_leaf_node = 7;
+}
+
+message CreateAccountRequest {
+  string name = 1;
+  string code = 2;
+  AccountType type = 3;
+  uint64 parent_id = 4;
+  bool has_parent = 5;
+}
+
+message CreateCustomerAccountRequest {
+    uint32 user_id = 1;
+}
+
+message AccountResponse {
+  Account account = 1;
+}
+
+message GetAccountRequest {
+  uint64 id = 1;
+}
+
+message GetByCodeRequest {
+  string code = 1;
+}
+
+
+message ListAccountsRequest {}
+
+message ListAccountsResponse {
+  repeated Account accounts = 1;
+}
+
+message DeleteAccountRequest {
+  uint64 id = 1;
+}
+
+message DeleteAccountResponse {}
+message GetCOATreeRequest {}
+
+message AccountNode {
+  uint64 id = 1;
+  string name = 2;
+  string code = 3;
+  string type = 4;
+  bool is_leaf_node = 5 [json_name = "isLeafNode"];
+  repeated AccountNode children = 6;
+}
+
+message GetCOATreeResponse {
+  repeated AccountNode roots = 1;
+}
+
+
+message CreateCustomerAccountResponse {
+    repeated  AccountResponse account = 1;
+}

@@ -1,0 +1,92 @@
+syntax = "proto3";
+
+package wallet;
+
+option go_package = "my-wallet/pkg/pb/wallet;walletpb";
+
+message CreateWalletRequest {
+  uint32 user_id = 1;
+  string currency = 2;
+}
+
+message GetWalletRequest {
+  uint32 user_id = 1;
+}
+
+message CreditRequest {
+  uint32 user_id = 1;
+  string currency = 2;
+  int64 amount = 3;
+}
+
+message DebitRequest {
+  uint32 user_id = 1;
+  string currency = 2;
+  int64 amount = 3;
+
+}
+
+message PlaceHoldRequest {
+  uint32 user_id = 1;
+  string currency = 2;
+  int64 amount = 3;
+}
+
+message CaptureRequest {
+  string hold_reference = 1;
+}
+
+message ReleaseRequest {
+  string hold_reference = 1;
+}
+
+
+message CreateWalletResponse {
+  uint32 wallet_id = 1;
+  uint32 user_id = 2;
+  string status = 3;
+}
+
+message GetWalletResponse {
+  uint32 wallet_id = 1;
+  uint32 user_id = 2;
+  int64 balance = 3;
+  string currency = 4;
+}
+
+message CreditResponse {
+  uint32 wallet_id = 1;
+  uint32 user_id = 2;
+  int64 balance = 3;
+  string currency = 4;
+  int64 available_balance = 5;
+}
+
+message DebitResponse {
+  uint32 wallet_id = 1;
+  uint32 user_id = 2;
+  int64 balance = 3;
+  string currency = 4;
+  int64 available_balance = 5;
+
+}
+
+message PlaceHoldResponse {
+  string hold_reference = 1;
+  int64 amount = 3;
+  string status = 4;
+
+}
+message CaptureResponse {
+  uint32 wallet_id = 1;
+  uint32 user_id = 2;
+  int64 balance = 3;
+  string currency = 4;
+  int64 available_balance = 5;
+  
+}
+message ReleaseResponse {
+  string hold_reference = 1;
+  int64 amount = 2;
+  string status = 3;
+}

@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package transaction;
+
+import "transaction/transaction.proto";
+
+option go_package = "my-wallet/pkg/pb/transaction;transactionpb";
+
+service TransactionService {
+    rpc CreateTransaction(CreateTransactionRequest) returns (CreateTransactionResponse);
+    rpc GetAllTransaction(GetAllTransactionRequest) returns (GetAllTransactionResponse);
+
+}

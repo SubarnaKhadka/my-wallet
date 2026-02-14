@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package ledger;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "my-wallet/pkg/pb/ledger;ledgerpb";
+
+message LedgerRow {
+  google.protobuf.Timestamp date = 1;
+  string reference = 2;
+  uint64 account_id = 3;
+  string account = 4;
+  int64 debit = 5;
+  int64 credit = 6;
+  int64 balance = 7;
+}
+
+message GetLedgerRequest {
+  uint64 account_id = 1;
+  google.protobuf.Timestamp from_date = 2;
+  google.protobuf.Timestamp to_date = 3;
+  int32 limit = 4;
+  int32 offset = 5;
+}
+
+message GetLedgerResponse {
+  repeated LedgerRow rows = 1;
+}

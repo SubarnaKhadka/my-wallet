@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package transaction;
+
+option go_package = "my-wallet/pkg/pb/transaction;transactionpb";
+
+message CreateTransactionRequest {
+    uint32 sender_id  = 1;
+    uint32 receiver_id = 2;
+    int64 amount = 3;
+    string reference = 4;
+}
+message GetAllTransactionRequest {} 
+
+
+message Transaction {
+    uint32 id = 1;
+    uint32 sender_id  = 2;
+    uint32 receiver_id = 3;
+    int64 amount = 4;
+    string timestamp = 5;
+    string status = 6;
+    string reference = 7;
+}
+message CreateTransactionResponse {
+    uint32 id = 1;
+    uint32 sender_id  = 2;
+    uint32 receiver_id = 3;
+    int64 amount = 4;
+    string timestamp = 5;
+    string status = 6;
+    string reference = 7;
+}
+message GetAllTransactionResponse {
+    repeated  Transaction  transactions = 1;
+}

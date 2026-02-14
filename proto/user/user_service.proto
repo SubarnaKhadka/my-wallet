@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package user;
+
+import "user/user.proto";
+
+option go_package = "my-wallet/pkg/pb/user;userpb";
+
+service UserService {
+    rpc FindById (FindByIdRequest) returns (FindByIdResponse);
+    rpc  FindByEmail (FindByEmailRequest) returns (FindByEmailResponse);
+    rpc FindAll (FindAllRequest) returns (FindAllResponse);
+    rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+
+}

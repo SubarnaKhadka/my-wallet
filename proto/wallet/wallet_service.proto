@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package wallet;
+
+import "wallet/wallet.proto";
+
+option go_package = "my-wallet/pkg/pb/wallet;walletpb";
+
+service WalletService {
+  rpc CreateWallet(CreateWalletRequest) returns (CreateWalletResponse);
+  rpc GetWallet(GetWalletRequest) returns (GetWalletResponse);
+  rpc Credit(CreditRequest) returns (CreditResponse);
+  rpc Debit(DebitRequest) returns (DebitResponse);
+  rpc PlaceHold(PlaceHoldRequest) returns (PlaceHoldResponse);
+  rpc Capture(CaptureRequest) returns (CaptureResponse);
+  rpc Release(ReleaseRequest) returns (ReleaseResponse);
+}

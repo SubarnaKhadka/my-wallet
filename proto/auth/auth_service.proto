@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package auth;
+
+import "auth/auth.proto";
+
+option go_package = "my-wallet/pkg/pb/auth;authpb";
+
+service AuthService {
+    rpc Signup(SignupRequest) returns (SignupResponse);
+    rpc Login(LoginRequest)  returns (LoginResponse);
+}
